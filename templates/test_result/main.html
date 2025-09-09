@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-dark-subtle">
+    <h1> Test runner. </h1>
+    <h3> Resultados. </h3>
+</div>
+
+<div class="bg-body-secondary">
+    <p class="p-1"><b> Nombre de la prueba: </b> {{ result_data.test_name }}<br>
+    <b> Fecha de incio de la prueba: </b>  {{ test_perform_date }}<br>
+    <b> Duracion: </b>{{ result_data.test_duration_time }} <br>
+    <b> URL de prueba: </b> <a href="{{ test_url }}"> {{ test_url }} </a> <br>
+    <b> Browser utilizado: </b>{{ test_browser }} </p>
+</div>
+
+{% if result_data.test_result == "ok" %}
+<div class="bg-success text-white">
+{% else %}
+<div class="bg-danger text-white">
+{% endif %}
+    <p><b> Resultado: {{ result_data.test_result }} </b></p>
+</div>
+
+<div class="text-center">
+    {% for evidence_item in test_evidence %}
+    <h5> Test Case {{ evidence_item.step }} </h5>
+    <p> <b> Action: </b> {{ evidence_item.action }} </p>
+
+    <img src="{{ evidence_item.action_img }}" alt="a_img" width="70%" height="70%">
+    <br>
+    <p> <b> Result: </b>  {{ evidence_item.result }} </p>
+    <img src="{{ evidence_item.result_img }}" alt="a_img" width="70%" height="70%">
+    <hr>
+    {% endfor %}
+</div>
+{% endblock content %}

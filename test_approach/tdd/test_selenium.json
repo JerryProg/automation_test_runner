@@ -1,0 +1,39 @@
+{
+    "test_id": "0001",
+    "test_name": "test_selenium",
+    "test_creation_date": "2025-04-01 17:41:00",
+    "test_url": "https://formy-project.herokuapp.com/",
+    "test_browser": "chrome",
+    "test_steps" : [
+        {
+            "step" : 1,
+            "action" : "Abrir el navegador y ingresar en el sitio web",
+            "result" : "Se muestra la página de inicio del sitio web"
+        },
+        {
+            "step" : 2,
+            "action" : "Dar click en el botón de formulario",
+            "result" : "Se muestra en formulario de registro"
+        },
+        {
+            "step" : 3,
+            "action" : "Se muestran los campos en el formulario: first name, last name y job title",
+            "result" : "Se muestra los campos mencionados con la informacion del usuario"
+        },
+        {
+            "step" : 4,
+            "action" : "Se muestran los campos en el formulario: highest level of education y sex",
+            "result" : "Se muestra los campos mencionados con la informacion del usuario"
+        },
+        {
+            "step" : 5,
+            "action" : "Se muestran los campos en el formulario: years of experience, date",
+            "result" : "Se muestra los campos mencionados con la informacion del usuario"
+        },
+        {
+            "step" : 6,
+            "action" : "Se muestra en el formulario el boton submit y se da click",
+            "result" : "Se muestra la ventana de alerta de que los datos fueron ingresados correctamente"
+        }
+    ]
+}
