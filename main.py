@@ -10,7 +10,7 @@ def main():
 
     # Find the tests
     test_paths = Finder.test_finder(command_args.test_name)
-    # print(test_paths)
+    # print('paths de la prueba', test_paths)
 
     # Run test
     Tester.run_test(test_paths)
