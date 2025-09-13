@@ -16,7 +16,7 @@ class Tester:
         Función que crea el comando para ejecutar la prueba con unittest
         '''
         for t_path in test_paths:
-            at = t_path.split('\\')
+            at = t_path.split('/')
             
             # Get the test name            
             test_name = at[-1]
@@ -25,6 +25,7 @@ class Tester:
                 test_name = test_name.replace('.py', '')
 
             WebResources.create_evidence_resources(test_name)
+
             test_data = WebResources.read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
             # print('Test temp data:', test_data)
 

@@ -6,6 +6,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common import exceptions as SE
+from selenium.webdriver.common.keys import Keys
 
 
 class WebValidations:
@@ -37,4 +38,16 @@ class WebValidations:
 
     def text_in_element(wd, element):
         pass
+
+    def send_esc_key(wd, e_locator):
+        try:
+            element = WebDriverWait(wd, 5).until(EC.presence_of_element_located(e_locator))
+            
+            if element:
+                ActionChains(wd).send_keys(Keys.ESCAPE).perform()
+                time.sleep(0.5)
+                return True
+                        
+        except Exception as e:
+            logging.error('No se encontro el elemento, verificarlo en la prueba')        
 

@@ -19,17 +19,17 @@ class Finder:
                 for file in files:
                     if re.search(item, file):
                         test_path = os.path.join(root, item)
-                        t_path = test_path.split('\\')
+                        t_path = test_path.split('/')
+                        # print(t_path)
                         t_index = t_path.index('test_scripts')
                         t_path = t_path[t_index:]
-                        # print(t_path)
                         test_p = os.path.join(*t_path)
-                        # print(test_p)
+                        # print('test_p', test_p)
                         
                         test_paths.append(test_p)
         if not test_paths:
             logging.error('No se encontro prueba, verificar escritura')
-            sys.exit('Prueba no encontrada, verifique')
+            sys.exit('Prueba no encontrada.')
                         
         return test_paths
     

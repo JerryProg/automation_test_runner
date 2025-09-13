@@ -12,7 +12,6 @@ class GlobalVars(Enum):
     
     TEST_DIR = os.path.join(BASE_DIR, 'test_scripts')
     TEST_DATA_DIR = os.path.join(BASE_DIR, 'test_info', 'test_data')
-    TEMP_DATA_DIR = os.path.join(BASE_DIR, 'test_info', 'temp_data')
     
     TEST_APPROACH_DIR = os.path.join(BASE_DIR, 'test_approach')
 
@@ -20,6 +19,7 @@ class GlobalVars(Enum):
     EVIDENCE_DIR = os.path.join(BASE_DIR, 'outputs', 'evidence')
     RESULTS_DIR = os.path.join(BASE_DIR, 'outputs', 'results')
     DOCS_DIR = os.path.join(BASE_DIR, 'outputs', 'docs')
+    TEMP_DATA_DIR = os.path.join(BASE_DIR, 'outputs', 'temp_data')
 
     HTML_TEMPLATE_DIR = os.path.join(BASE_DIR, 'templates')
     HTML_DOCS_DIR = os.path.join(DOCS_DIR, 'html')
