@@ -2,14 +2,17 @@ import argparse
 
 
 class Command:
-    def create_command():
+    '''
+    Command structure:
+    python main.py run_test -tn <test_name>
+    '''
+    def create_command(self):
         '''
-        Function to create a command for run a test
-        Command structure:
-            python main.py run_test -tn <test_name>
+        Configuration of the parameters for the execution of automated testing
         '''
-        parser = argparse.ArgumentParser(description='Command to run test')
-        parser.add_argument('run_test', help='Positional argument')
-        parser.add_argument('--test-name', '-tn', type=str, nargs='+', help='Test name argument')
+        parser = argparse.ArgumentParser(description='Command to run automated test')
+        parser.add_argument('run_test', help='Fixed positional argument')
+        parser.add_argument('--test-name', '-tn', type=str, nargs='+', 
+                            help='Test name argument, all tests must be space separated')
 
         return parser.parse_args()

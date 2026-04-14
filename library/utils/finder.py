@@ -7,7 +7,11 @@ from library.utils.global_var import GlobalVars
 
 
 class Finder:
-    def test_finder(test_name):
+    '''
+    Class for the looking up the resources such as tests files, images and others files
+    '''
+
+    def test_finder(self, test_name):
         test_paths = []
 
         for item in test_name:
@@ -33,7 +37,7 @@ class Finder:
                         
         return test_paths
     
-    def file_finder(test_name, dir_path):
+    def file_finder(self, test_name, dir_path):
         test_path = ''
         # print('El archivo con la ruta: ', dir_path)
         for root, dirs, files in os.walk(dir_path):
@@ -50,7 +54,7 @@ class Finder:
                         
         return test_path
     
-    def img_finder(test_name_img, img_path):
+    def img_finder(self, test_name_img, img_path):
         test_img_paths = []
         img_path = os.path.join (img_path, test_name_img)
         # print(img_path)
@@ -64,7 +68,7 @@ class Finder:
 
         if not test_img_paths:
             logging.error('No se encontraron los archivos img')
-            sys.exit('Archivo no encontrado, verifique')
+            # sys.exit('Archivo no encontrado, verifique')
                         
         return test_img_paths
     

@@ -11,7 +11,7 @@ from library.utils.finder import Finder
 
 
 class WebResources:
-    def create_evidence_resources(test_name):
+    def create_evidence_resources(self, test_name):
         '''
         Create a temp file with needed test paths information and the dirs
         '''
@@ -56,11 +56,11 @@ class WebResources:
             json.dump(temp_data, f, indent=4)
 
     
-    def read_test_data(test_name, file_path):
+    def read_test_data(self, test_name, file_path):
         test_data = {}
         test_file = '{}.json'.format(test_name)
 
-        test_path = Finder.file_finder(test_file, file_path)
+        test_path = Finder().file_finder(test_file, file_path)
 
         # Get the url and browser
         with open(test_path) as f:
@@ -70,7 +70,7 @@ class WebResources:
 
         return test_data
     
-    def read_log_file(test_name):
+    def read_log_file(self, test_name):
         log_file_path = os.path.join(GlobalVars.LOG_DIR.value, '{}.txt'.format(test_name))
         lg_file = Path(log_file_path)
 
@@ -105,9 +105,9 @@ class WebResources:
         
             return ts
         
-    def get_test_steps_format(test_name):
+    def get_test_steps_format(self, test_name):
         test_steps = []
-        test_info = WebResources.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        test_info = self.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
 
         for item in test_info['test_steps']:
             step_format = 'Action: {}\nResult: {}'.format(item['action'], item['result'] )

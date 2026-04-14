@@ -11,7 +11,7 @@ from library.utils.global_var import GlobalVars
 from library.utils.documentation import Documentation
 
 class Tester:
-    def run_test(test_paths):
+    def run_test(self, test_paths):
         '''
         Función que crea el comando para ejecutar la prueba con unittest
         '''
@@ -24,9 +24,9 @@ class Tester:
             if test_name.endswith('.py'):
                 test_name = test_name.replace('.py', '')
 
-            WebResources.create_evidence_resources(test_name)
+            WebResources().create_evidence_resources(test_name)
 
-            test_data = WebResources.read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+            test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
             # print('Test temp data:', test_data)
 
             run_test_command = 'python -m unittest -v -f {}'.format(t_path)
@@ -39,9 +39,9 @@ class Tester:
                     lt.write(line)
             
             # Create result file
-            part_res = WebResources.read_log_file(test_name)
+            part_res = WebResources().read_log_file(test_name)
             # print(part_res)
-            Tester.create_test_result(test_name, part_res)
+            self.create_test_result(test_name, part_res)
             
             # Create html file.
             Documentation.create_html_file(test_name)
@@ -60,13 +60,13 @@ class Tester:
         en las carpetas test_approach y test_info.
         '''
     
-    def create_test_result(test_name, partial_res):
+    def create_test_result(self, test_name, partial_res):
         '''
         Crea el archivo con los resultados de la prueba realizada
         '''
         # Read the primary test info
-        primary_test_data = WebResources.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
-        temp_test_data = WebResources.read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+        primary_test_data = WebResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        temp_test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
 
         test_result_file = os.path.join(GlobalVars.RESULTS_DIR.value, '{}_{}.json'.format(test_name, temp_test_data['test_start_date']))
 

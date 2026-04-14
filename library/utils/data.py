@@ -10,12 +10,12 @@ from library.utils.finder import Finder
 class WebData:
     def test_evidence_format(test_name):
         # Get the needed data
-        tmp_test_data = WebResources.read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+        tmp_test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
 
-        p_test_data = WebResources.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)        
+        p_test_data = WebResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)        
         test_result_name = '{}_{}'.format(test_name, tmp_test_data['test_start_date'])
 
-        img_paths = Finder.img_finder(test_result_name, GlobalVars.EVIDENCE_DIR.value)
+        img_paths = Finder().img_finder(test_result_name, GlobalVars.EVIDENCE_DIR.value)
 
         # Transform the data
         ts_actions = []

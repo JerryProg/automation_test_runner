@@ -11,13 +11,13 @@ from library.utils.data import WebData
 class Documentation:
     def create_html_file(test_name):
         # Create html context
-        tmp_test_data = WebResources.read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+        tmp_test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
 
         test_result_name = '{}_{}'.format(test_name, tmp_test_data['test_start_date'])
         # print(test_result_name)
-        result_data = WebResources.read_test_data(test_result_name, GlobalVars.RESULTS_DIR.value)
+        result_data = WebResources().read_test_data(test_result_name, GlobalVars.RESULTS_DIR.value)
 
-        p_test_data = WebResources.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        p_test_data = WebResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
 
         test_evidence = WebData.test_evidence_format(test_name)
         test_date = WebData.date_format(tmp_test_data['test_start_date'])
