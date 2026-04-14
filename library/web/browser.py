@@ -5,13 +5,16 @@ from decouple import config
 
 
 class Browser:
-    def browser_config(browser):
-        if browser == 'chrome':
+    def __init__(self, browser):
+        self.browser = browser        
+
+    def browser_config(self):
+        if self.browser == 'chrome':
             chrome_options = webdriver.ChromeOptions()
             chrome_options.add_argument('--start-maximized')
             wd = webdriver.Chrome(options=chrome_options)
             # wd.get(test_url)
-        if browser == 'firefox':
+        if self.browser == 'firefox':
             wd = webdriver.Firefox()
             # wd.get(test_url)
 

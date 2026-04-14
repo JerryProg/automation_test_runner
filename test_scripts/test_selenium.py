@@ -22,12 +22,12 @@ class TestSelenium(unittest.TestCase):
 
         # Initial settings
         cls.test_name = Path(__file__).stem
-        cls.test_info = WebResources.read_test_data(cls.test_name, GlobalVars.TEST_APPROACH_DIR.value)
-        cls.test_data = WebResources.read_test_data(cls.test_name, GlobalVars.TEST_DATA_DIR.value) 
-        cls.evidence_path = WebResources.read_test_data(cls.test_name, GlobalVars.TEMP_DATA_DIR.value)
-        cls.test_steps = WebResources.get_test_steps_format(cls.test_name)
+        cls.test_info = WebResources().read_test_data(cls.test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        cls.test_data = WebResources().read_test_data(cls.test_name, GlobalVars.TEST_DATA_DIR.value) 
+        cls.evidence_path = WebResources().read_test_data(cls.test_name, GlobalVars.TEMP_DATA_DIR.value)
+        cls.test_steps = WebResources().get_test_steps_format(cls.test_name)
 
-        cls.wd = Browser.browser_config(cls.test_info['test_browser'])
+        cls.wd = Browser(cls.test_info['test_browser']).browser_config()
         cls.buttons = WebButton
 
         logging.info('Test name: {}\nBrowser: {}\nUrl: {}'.format(cls.test_name, cls.test_info['test_browser'], cls.test_info['test_url']))
