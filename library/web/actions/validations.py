@@ -10,12 +10,16 @@ from selenium.webdriver.common.keys import Keys
 
 
 class WebValidations:
-    def locate_element(wd, e_locator):
+    def __init__(self, web_driver):
+        self.web_driver = web_driver
+
+
+    def locate_element(self, e_locator):
         try:
-            element = WebDriverWait(wd, 5).until(EC.presence_of_element_located(e_locator))
+            element = WebDriverWait(self.web_driver, 5).until(EC.presence_of_element_located(e_locator))
             
             if element:
-                ActionChains(wd).move_to_element(element).perform()
+                ActionChains(self.web_driver).move_to_element(element).perform()
                 time.sleep(0.5)
                 return element
             
@@ -23,12 +27,12 @@ class WebValidations:
             logging.error('No se encontro el elemento, verificarlo en la prueba')
 
 
-    def validate_element(wd, e_locator):
+    def validate_element(self, e_locator):
         try:
-            element = WebDriverWait(wd, 5).until(EC.presence_of_element_located(e_locator))
+            element = WebDriverWait(self.web_driver, 5).until(EC.presence_of_element_located(e_locator))
             
             if element:
-                ActionChains(wd).move_to_element(element).perform()
+                ActionChains(self.web_driver).move_to_element(element).perform()
                 time.sleep(0.5)
                 return True
                         
@@ -36,15 +40,15 @@ class WebValidations:
             logging.error('No se encontro el elemento, verificarlo en la prueba')
 
 
-    def text_in_element(wd, element):
+    def text_in_element(self, element):
         pass
 
-    def send_esc_key(wd, e_locator):
+    def send_esc_key(self, e_locator):
         try:
-            element = WebDriverWait(wd, 5).until(EC.presence_of_element_located(e_locator))
+            element = WebDriverWait(self.web_driver, 5).until(EC.presence_of_element_located(e_locator))
             
             if element:
-                ActionChains(wd).send_keys(Keys.ESCAPE).perform()
+                ActionChains(self.web_driver).send_keys(Keys.ESCAPE).perform()
                 time.sleep(0.5)
                 return True
                         

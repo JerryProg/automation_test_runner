@@ -9,9 +9,12 @@ from library.web.actions.validations import WebValidations
 
 
 class WebButton:
-    def click_button(self, wd, locator):
+    def __init__(self, web_driver):
+        self.web_driver = web_driver
+
+    def click_button(self, locator):
         try:
-            btn = WebValidations.locate_element(wd, locator)           
+            btn = WebValidations(self.web_driver).locate_element(locator)           
             btn.click()
             time.sleep(0.5)
         
