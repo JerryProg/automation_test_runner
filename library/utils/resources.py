@@ -5,9 +5,11 @@ import time
 
 from pathlib import Path
 from datetime import datetime
+from collections import namedtuple
 
 from library.utils.global_var import GlobalVars
 from library.utils.finder import Finder
+from library.utils.data_classes import TestTempData
 
 
 class WebResources:
@@ -43,17 +45,14 @@ class WebResources:
         Path(GlobalVars.HTML_DOCS_DIR.value).mkdir(parents=True, exist_ok=True)
         # Path(GlobalVars.PDF_DOCS_DIR.value).mkdir(parents=True, exist_ok=True)
         
-        
-        temp_data = {
-            "log_path" : log_path,
-            "evidence_path" : evidence_path,
-            "result_path" : result_path,
-            "test_start_date" : td
-        }
+        temp_data = TestTempData(log_path=log_path,
+                                 evidence_path=evidence_path,
+                                 result_path=result_path,
+                                 test_start_date=td)
 
         # Create result file
         with open(temp_data_path, 'w') as f:
-            json.dump(temp_data, f, indent=4)
+            json.dump(temp_data._asdict(), f, indent=4)
 
     
     def read_test_data(self, test_name, file_path):
@@ -74,36 +73,46 @@ class WebResources:
         log_file_path = os.path.join(GlobalVars.LOG_DIR.value, '{}.txt'.format(test_name))
         lg_file = Path(log_file_path)
 
-        if lg_file.is_file():
-            test_case_error = ''
-            ts = {}
-            tc_error = []
+        if lg_file.is_file():          
+            test_status = []
+
             with open(log_file_path, 'r') as lf:
                 for line in lf:
-                    if 'ERROR' in line:
-                        error_item = lf.readline()
-                        tc_error.append(error_item)
-                        # print(tc_error)
-                    if 'ERROR:' in line:
-                        test_case_error = line.split()[1]
-                        # print('Error en ', test_case_error)
-                    elif 'Ran' in line:
-                        test_perform_time = line.split()[-1]
+                    # Get the test case failed
+                    if re.match('FAIL:', line):
+                        error_item = line.split()[1]
+                        # test_case_error = error_item
+                        # print('test_case_error', error_item)
+
+                    # Verify if error is from a assertion
+                    if re.match('AssertionError', line):
+                        tc_errors = line.split(':')
+                        tc_errors.insert(0, error_item)
+                        # print('Error en ', tc_errors)
+                    
+                    # Get the execution succeed time
+                    if 'Ran' in line:
+                        test_perf_time = line.split()[-1]
+
+                    # Verify the test status
+                    if re.match('FAILED', line):
+                        test_status.append(line)
+                        # print(test_status)
+
+                                    
+            TestResults = namedtuple('TestResults', ['test_status', 'test_errors', 'test_perform_time'], 
+                                     defaults=['ok', 'no errors', test_perf_time])
+            ts = TestResults()
+            # print('test results: ', ts)
             
-            if test_case_error:
-                ts = {
-                    "test_status" : "failed",
-                    "test_errors" : [test_case_error, tc_error[0][:-1]],
-                    "test_perform_time" : test_perform_time
-                }
-            else:
-                ts = {
-                    "test_status" : "ok",
-                    "test_errors" : "no errors",
-                    "test_perform_time" : test_perform_time
-                }
-        
-            return ts
+            if test_status:
+                ts_failed = ts._replace(test_status='failed', test_errors=' '.join(tc_errors))
+                
+                # print('test status failed: ', ts_failed)
+                
+                return ts_failed._asdict()
+            
+            return ts._asdict()
         
     def get_test_steps_format(self, test_name):
         test_steps = []

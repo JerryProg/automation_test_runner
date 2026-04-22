@@ -9,6 +9,7 @@ from pathlib import Path
 from library.utils.resources import WebResources
 from library.utils.global_var import GlobalVars
 from library.utils.documentation import Documentation
+from library.utils.data_classes import TestResult
 
 class Tester:
     def run_test(self, test_paths):
@@ -40,11 +41,11 @@ class Tester:
             
             # Create result file
             part_res = WebResources().read_log_file(test_name)
-            # print(part_res)
+            # print('part_res: ', part_res)
             self.create_test_result(test_name, part_res)
             
             # Create html file.
-            Documentation.create_html_file(test_name)
+            Documentation().create_html_file(test_name)
 
 
     def create_test_script():
@@ -71,14 +72,13 @@ class Tester:
         test_result_file = os.path.join(GlobalVars.RESULTS_DIR.value, '{}_{}.json'.format(test_name, temp_test_data['test_start_date']))
 
         # Create the final result data
-        test_result = {
-            "test_id" : primary_test_data['test_id'],
-            "test_name" : test_name,
-            "test_perform_date" : temp_test_data['test_start_date'],
-            "test_duration_time" : partial_res['test_perform_time'],
-            "test_result" : partial_res['test_status'],
-            "test_errors" : partial_res['test_errors'],
-        }
+        test_result = TestResult(test_id=primary_test_data['test_id'],
+                                 test_name=test_name,
+                                 test_perform_date=temp_test_data['test_start_date'],
+                                 test_duration_time=partial_res['test_perform_time'],
+                                 test_result=partial_res['test_status'],
+                                 test_errors=partial_res['test_errors'])
+
 
         with open(test_result_file, 'w') as tfr:
-            json.dump(test_result, tfr, indent=4)
+            json.dump(test_result._asdict(), tfr, indent=4)
