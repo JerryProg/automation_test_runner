@@ -2,7 +2,7 @@ import re
 
 from datetime import datetime
 
-from library.utils.resources import WebResources
+from library.utils.resources import TestResources
 from library.utils.global_var import GlobalVars
 from library.utils.finder import Finder
 
@@ -10,9 +10,9 @@ from library.utils.finder import Finder
 class WebData:
     def test_evidence_format(test_name):
         # Get the needed data
-        tmp_test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+        tmp_test_data = TestResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
 
-        p_test_data = WebResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)        
+        p_test_data = TestResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)        
         test_result_name = '{}_{}'.format(test_name, tmp_test_data['test_start_date'])
 
         img_paths = Finder().img_finder(test_result_name, GlobalVars.EVIDENCE_DIR.value)

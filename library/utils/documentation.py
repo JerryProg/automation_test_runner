@@ -2,7 +2,7 @@ import os
 
 from jinja2 import Environment, FileSystemLoader
 
-from library.utils.resources import WebResources
+from library.utils.resources import TestResources
 from library.utils.global_var import GlobalVars
 from library.utils.data import WebData
 from library.utils.data_classes import TestHTMLContext
@@ -11,24 +11,27 @@ from library.utils.data_classes import TestHTMLContext
 class Documentation:
     def create_html_file(self, test_name):
         # Create html context
-        tmp_test_data = WebResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+        tmp_test_data = TestResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
 
         test_result_name = '{}_{}'.format(test_name, tmp_test_data['test_start_date'])
         # print(test_result_name)
-        result_data = WebResources().read_test_data(test_result_name, GlobalVars.RESULTS_DIR.value)
+        result_data = TestResources().read_test_data(test_result_name, GlobalVars.RESULTS_DIR.value)
 
-        p_test_data = WebResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        test_info = TestResources().download_test_information(test_name)
 
         test_evidence = WebData.test_evidence_format(test_name)
         test_date = WebData.date_format(tmp_test_data['test_start_date'])
 
         # Create html data context
         context = TestHTMLContext(title=test_result_name,
-                                  test_perform_date=test_date,
-                                  test_id=p_test_data['test_id'],
+                                  test_id=test_info['test_id'],
                                   test_name=test_name,
-                                  test_url=p_test_data['test_url'],
-                                  test_browser=p_test_data['test_browser'],
+                                  test_device=test_info['test_device'],
+                                  test_os=test_info['test_os'],
+                                  test_app=test_info['test_app'],
+                                  test_web_url=test_info['test_web_url'],
+                                  test_web_browser=test_info['test_web_browser'],
+                                  test_perform_date=test_date,
                                   result_data=result_data,
                                   test_evidence=test_evidence)
 

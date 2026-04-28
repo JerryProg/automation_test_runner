@@ -9,7 +9,7 @@ from library.web.actions.validations import WebValidations
 from library.web.actions.evidence import WebEvidence
 from library.web.actions.select import WebSelect
 
-from library.utils.resources import WebResources
+from library.utils.resources import TestResources
 from library.utils.global_var import GlobalVars
 from test_info.locators.test_selenium_locators import TestSeleniumLocators as Locators
 
@@ -24,14 +24,14 @@ class TestSelenium(unittest.TestCase):
         cls.test_name = Path(__file__).stem
 
         # Initial data for the test
-        cls.test_info = WebResources().read_test_data(cls.test_name, GlobalVars.TEST_APPROACH_DIR.value)
-        cls.test_data = WebResources().read_test_data(cls.test_name, GlobalVars.TEST_DATA_DIR.value) 
+        cls.test_info = TestResources().read_test_data(cls.test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        cls.test_data = TestResources().read_test_data(cls.test_name, GlobalVars.TEST_DATA_DIR.value) 
         
-        cls.evidence_path = WebResources().read_test_data(cls.test_name, GlobalVars.TEMP_DATA_DIR.value)
+        cls.evidence_path = TestResources().read_test_data(cls.test_name, GlobalVars.TEMP_DATA_DIR.value)
         
-        cls.test_steps = WebResources().get_test_steps_format(cls.test_name)
+        cls.test_steps = TestResources().get_test_steps_format(cls.test_name)
 
-        cls.wd = Browser(cls.test_info['test_browser']).browser_config()
+        cls.wd = Browser(cls.test_info['test_web_browser']).browser_config()
 
         # Automated actions
         cls.buttons = WebButton(cls.wd)
@@ -40,7 +40,7 @@ class TestSelenium(unittest.TestCase):
         cls.select = WebSelect(cls.wd)
 
         # Display initial info of the test
-        logging.info('Test name: {}\nBrowser: {}\nUrl: {}'.format(cls.test_name, cls.test_info['test_browser'], cls.test_info['test_url']))
+        logging.info('Test name: {}\nBrowser: {}\nUrl: {}'.format(cls.test_name, cls.test_info['test_web_browser'], cls.test_info['test_web_url']))
 
     def test_case_01(self):
         # Acción: Abrir el navegador y ingresar en el sitio web.
@@ -48,7 +48,7 @@ class TestSelenium(unittest.TestCase):
 
         logging.info(self.test_steps[0])
 
-        self.wd.get(self.test_info['test_url'])
+        self.wd.get(self.test_info['test_web_url'])
 
         # Validation
         main_title = self.validations.validate_element(Locators.MAIN_TITLE_WEB.value)

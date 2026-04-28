@@ -9,10 +9,10 @@ from collections import namedtuple
 
 from library.utils.global_var import GlobalVars
 from library.utils.finder import Finder
-from library.utils.data_classes import TestTempData
+from library.utils.data_classes import (TestInfo, TestTempData, TestResult)
 
 
-class WebResources:
+class TestResources:
     def create_evidence_resources(self, test_name):
         '''
         Create a temp file with needed test paths information and the dirs
@@ -69,6 +69,7 @@ class WebResources:
 
         return test_data
     
+
     def read_log_file(self, test_name):
         log_file_path = os.path.join(GlobalVars.LOG_DIR.value, '{}.txt'.format(test_name))
         lg_file = Path(log_file_path)
@@ -114,6 +115,7 @@ class WebResources:
             
             return ts._asdict()
         
+
     def get_test_steps_format(self, test_name):
         test_steps = []
         test_info = self.read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
@@ -123,3 +125,55 @@ class WebResources:
             test_steps.append(step_format)
         
         return test_steps
+    
+
+    def create_test_result(self, test_name, partial_res):
+        '''
+        Crea el archivo con los resultados de la prueba realizada
+        '''
+        # Read the primary test info
+        primary_test_data = TestResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+        temp_test_data = TestResources().read_test_data(test_name, GlobalVars.TEMP_DATA_DIR.value)
+
+        test_result_file = os.path.join(GlobalVars.RESULTS_DIR.value, '{}_{}.json'.format(test_name, temp_test_data['test_start_date']))
+
+        # Create the final result data
+        test_result = TestResult(test_perform_date=temp_test_data['test_start_date'],
+                                 test_duration_time=partial_res['test_perform_time'],
+                                 test_result=partial_res['test_status'],
+                                 test_errors=partial_res['test_errors'])
+
+
+        with open(test_result_file, 'w') as tfr:
+            json.dump(test_result._asdict(), tfr, indent=4)    
+
+
+    def create_test_script():
+        '''
+        Se crea el archivo con el nombre de la prueba la cual contiene la estructura inicial para desarrollar
+        la prueba, puede ser con el enfoque tdd o bdd
+        '''
+        pass
+
+
+    def download_test_information(self, test_name):
+        '''
+        Se descargan los datos de la prueba y se almacenan en el proyecto como archivos json con el nombre de la prueba
+        en las carpetas test_approach y test_info.
+        '''
+        # Downloaded test info from api here
+        test_temp_from_api_info = TestResources().read_test_data(test_name, GlobalVars.TEST_APPROACH_DIR.value)
+
+        
+        # insert the info in nametuple
+        test_information = TestInfo(test_id=test_temp_from_api_info['test_id'],
+                                    test_name=test_temp_from_api_info['test_name'],
+                                    test_creation_date=test_temp_from_api_info['test_creation_date'],
+                                    test_device=test_temp_from_api_info['test_device'],
+                                    test_os=test_temp_from_api_info['test_os'],
+                                    test_app=test_temp_from_api_info['test_app'],
+                                    test_web_url=test_temp_from_api_info['test_web_url'],
+                                    test_web_browser=test_temp_from_api_info['test_web_browser'],
+                                    test_steps=test_temp_from_api_info['test_steps'])
+        
+        return test_information._asdict()
