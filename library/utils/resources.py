@@ -76,6 +76,7 @@ class TestResources:
 
         if lg_file.is_file():          
             test_status = []
+            tc_errors = []
 
             with open(log_file_path, 'r') as lf:
                 for line in lf:
@@ -85,8 +86,13 @@ class TestResources:
                         # test_case_error = error_item
                         # print('test_case_error', error_item)
 
+                    if re.match('ERROR:', line):
+                        error_item = line.split()[1]
+                        # tc_errors.insert(0, error_item)
+                        # print('test_case_error', error_item)                        
+
                     # Verify if error is from a assertion
-                    if re.match('AssertionError', line):
+                    if re.search(r'(?=\w)Error:', line):
                         tc_errors = line.split(':')
                         tc_errors.insert(0, error_item)
                         # print('Error en ', tc_errors)
