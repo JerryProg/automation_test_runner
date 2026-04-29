@@ -2,8 +2,11 @@
     "test_id": "0001",
     "test_name": "test_selenium",
     "test_creation_date": "2025-04-01 17:41:00",
-    "test_url": "https://formy-project.herokuapp.com/",
-    "test_browser": "chrome",
+    "test_device": "Desktop",
+    "test_os": "Linux",
+    "test_app": "Web",
+    "test_web_browser": "chrome",
+    "test_web_url": "https://formy-project.herokuapp.com/",    
     "test_steps" : [
         {
             "step" : 1,
