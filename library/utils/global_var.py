@@ -26,7 +26,7 @@ class GlobalVars(Enum):
 
     PDF_DOCS_DIR = os.path.join(DOCS_DIR, 'pdf')
 
-    TEST_MOBILE_INFO_DIR = os.path.join(BASE_DIR, 'test_info', 'mobile_info')    
+    TEST_MOBILE_INFO_DIR = os.path.join(BASE_DIR, 'test_info', 'mobile_capabilities')    
 
     
 

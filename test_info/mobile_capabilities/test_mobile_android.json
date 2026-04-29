@@ -1,0 +1,12 @@
+{
+    "test_appium_url": "http://localhost:4723",
+    "capabilities": {
+        "platformName": "Android",
+        "automationName": "uiautomator2",
+        "deviceName": "",
+        "appPackage": "com.android.settings",
+        "appActivity": ".Settings",
+        "language": "",
+        "locale": ""
+    }    
+}

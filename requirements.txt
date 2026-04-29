@@ -1,3 +1,4 @@
 selenium
 python-decouple
 Jinja2
+Appium-Python-Client

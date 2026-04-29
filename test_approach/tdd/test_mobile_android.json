@@ -1,0 +1,22 @@
+{
+    "test_id": "0002",
+    "test_name": "test_mobile_android",
+    "test_creation_date": "2026-03-17 03:16:00",
+    "test_device": "Mobile",
+    "test_os": "Android",
+    "test_app": "Mobile",
+    "test_web_browser": "n/a",
+    "test_web_url": "n/a",
+    "test_steps" : [
+        {
+            "step" : 1,
+            "action" : "Selecionar la sección de propiedades",
+            "result" : "Se muestra la sección de propiedades"
+        },
+        {
+            "step" : 2,
+            "action" : "Dar click en el botón de conexiones",
+            "result" : "Se muestran los tipos de conexiones disponibles en el dispositivo"
+        }
+    ]
+}
